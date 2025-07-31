@@ -1,293 +1,294 @@
 # UI Web testing (AQA)
 
-В этом проекте ты научишься писать автотесты для веб-приложений с помощью Selenide на Java. Ты научишься создавать стабильные и поддерживаемые тесты, управлять браузером через Selenide API, работать с разными окружениями и конфигурациями. Также ты освоишь интеграцию с Cucumber и Allure для описания сценариев и визуализации результатов.
+In this project you will explore the most commonly used Java libraries for UI testing. You will get hands-on practice with Selenide, the leading tool for automated UI web testing. Additionally, you will learn how to work with BDD tools and generate test run reports using Allure.
 
-💡 [Нажми сюда](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624), **чтобы оставить отзыв на этот проект**. Это анонимно и поможет нашей команде «Школы 21» сделать обучение по этому проекту лучше. Рекомендуем заполнить опрос сразу после выполнения проекта.
+💡 [Press here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave feedback on this project.** It's anonymous and will help our «School 21» team improve the learning experience. We recommend completing the survey immediately after finishing the project.
 
 ## Contents
 
-  - [Глава 1](#глава-1)
-    - [1.1. Общая инструкция](#11-общая-инструкция)
-  - [Глава 2](#глава-2)
-    - [2.1. Введение](#21-введение)
-  - [Глава 3](#глава-3)
-    - [3.1. Про тестирование Web UI](#31-про-тестирование-web-ui)
+  - [Chapter 1](#chapter-1)
+  - [1.1. General instructions](#11-general-instructions)
+  - [Chapter 2](#chapter-2)
+    - [2.1. Introduction](#21-introduction)
+  - [Chapter 3](#chapter-3)
+    - [3.1. Web UI testing](#31-web-ui-testing)
     - [3.2. Selenide](#32-selenide)
-    - [3.3. Паттерн Page Object](#33-паттерн-page-object)
+    - [3.3. Page Object pattern](#33-page-object-pattern)
     - [3.4. Cucumber](#34-cucumber)
     - [3.5. Allure](#35-allure)
-  - [Глава 4](#глава-4)
-    - [4.1. Начало работы с фреймворком](#41-начало-работы-с-фреймворком)
-    - [Задание 1. Работа с Selenide](#задание-1-работа-с-selenide)
-    - [Задание 2. Специфика работы UI-тестов](#задание-2-специфика-работы-ui-тестов)
-    - [Задание 3. Переход на Cucumber](#задание-3-переход-на-cucumber)
-    - [Задание 4. Интеграция с Allure](#задание-4-интеграция-с-allure)
+  - [Chapter 4](#chapter-4)
+    - [4.1. Getting Started with the Framework](#41-getting-started-with-the-framework)
+    - [Task 1. Working with Selenide](#task-1-working-with-selenide)
+    - [Task 2. UI Test Configuration Specifics](#task-2-ui-test-configuration-specifics)
+    - [Task 3. Transition to Cucumber](#task-3-transition-to-cucumber)
+    - [Task 4. Integration with Allure](#task-4-integration-with-allure)
 
-## Глава 1 
+## Chapter 1
 
-### 1.1. Общая инструкция 
+## 1.1. General instructions
 
-Как учиться в «Школе 21»: 
+How to learn at «School 21»:
 
-1. В «Школе 21» тебя ждет уникальный образовательный опыт с большим количеством свободы. Ты получаешь задачу и самостоятельно находишь информацию, чтобы ее решить. Можешь использовать все доступные средства поиска информации - ресурсы Интернета не ограничены. Но внимательно относись к источникам информации (например, если используешь нейросети): проверяй, думай, анализируй, сравнивай. 
-2. Взаимообучение (Peer-to-Peer, P2P) — это обмен знаниями и опытом с другими пирами, где каждый выступает и учителем, и учеником. Такой подход позволяет глубже понять материал, учась друг у друга.  
-3. Чувствуй себя свободно и проси о помощи — вокруг тебя те, кто тоже впервые проходят этот путь. Делись своим опытом и идеями с другими. Присоединяйся к RocketChat, чтобы быть в курсе всех новостей от нашего сообщества.  
-4. Твое обучение не будет иметь никакого смысла, если ты будешь копировать чужие решения. Если пользуешься помощью других — всегда разбирайся до конца, почему, как и зачем. Не бойся ошибиться.   
-5. Кажется, что задача невыполнима? Сделай перерыв, проветрись, перезагрузи голову — это помогало многим. Возможно, после этого решение придет само собой.  
-6. Важен не только результат обучения, но и сам процесс. Нужно не просто решить задачу, а понять, КАК ее решить. 
+1. «School 21» might feel different from your previous educational experiences. It emphasizes high autonomy: you’re given a task, and you must complete it. Throughout the course, you are expected to delve deeper into the subject and solve problems. Use all available means to find information-the resources of the internet are limitless. Be mindful of your sources (for example, if you use AI tools): verify, think, analyze, and compare.
+2. You will need to present your solution to other students and receive feedback from them. Peer-to-peer (P2P) learning is a process where students exchange knowledge and experience, simultaneously acting as both mentors and learners. This way you can learn not only from materials but also from each other.
+3. Don’t hesitate to ask for help: around you are peers who are also navigating this path for the first time. Likewise, don’t be afraid to respond to requests for help-your experience is valuable and useful, so share it openly with others. Join RocketChat to stay updated with the latest community announcements.
+4. Your learning will be meaningless if you simply copy others’ solutions. If you receive help, always make sure you fully understand the _why_, _how_, and _purpose_ behind it. Don’t be afraid to make mistakes.
+5. If you’re stuck on something and feel like you’ve tried everything but still don’t know what to do-just take a break! Believe it or not, this advice has helped many professionals in their work. Step away, clear your mind, and the right solution might just come to you next time!
+6. The learning process is just as important as the result. It’s not just about solving the task-it’s about understanding _how_ to solve it.
 
+How to work with the project:
 
-Как работать с проектом: 
+1. Before starting, clone the project from GitLab into a repository of the same name.
+2. All code files must be created in the src/ folder of the cloned repository.
+3. After cloning, create a develop branch and push changes to it in GitLab. Push to GitLab in the develop branch as well.
+4. Your project folder should not contain any extra files - only those that are listed in project instructions
 
-1. Перед выполнением проект необходимо склонировать с GitLab в одноименный репозиторий.
-2. Все файлы с кодом необходимо создавать в папке `src/` склонированного репозитория.
-3. После клонирования проекта необходимо создать ветку `develop` и вести разработку в ней. После этого пушить в GitLab также нужно ветку `develop`.
-4. В твоей директории не должно быть иных файлов, кроме тех, что обозначены в заданиях.
+## Chapter 2
 
-## Глава 2
+### 2.1. Introduction
 
-### 2.1. Введение
+Automation testing engineers handle diverse tasks. Once you have mastered API test automation, building automated web UI tests is the next high-demand skill.
 
-В работе инженера по автоматизированному тестированию могут быть разные задачи, и следующий из самых востребованных навыков после освоения работы с API-автотестами — это создание автотестов для Web UI.
+In this project, you will learn to use the key tools that professionals use to automate web interface testing:
 
-В этом проекте ты освоишь ключевые инструменты, которые используют профессионалы для автоматизации тестирования веб-интерфейсов:
+- Selenide — an elegant framework for browser interaction.
+- Cucumber — a tool for describing tests in a language that is understandable even to non-technical specialists.
+- Allure — a powerful visualization system for results (reports of automated test runs).
 
-- Selenide — элегантный фреймворк для работы с браузером;
-- Cucumber — инструмент для описания тестов на языке, понятном даже нетехническим специалистам;
-- Allure — мощная система визуализации результатов (отчетов о прогоне автотестов).
+You will start with the basics of Selenide automation and learn how to write clean, stable code to interact with page elements.
 
-Начнем с основ автоматизации на Selenide: научимся писать чистый и стабильный код для взаимодействия с элементами страницы. Затем перейдем к Gherkin-синтаксису: потренируем написание сценариев тестов так, чтобы их мог прочитать любой участник команды. И в завершение добавим Allure, чтобы превратить сухие отчеты в наглядные дашборды с графиками и скриншотами.
+Next, you will learn Gherkin syntax and practice writing test scenarios that are easy for anyone to understand.
 
-Этот набор технологий — musthave для тех, кто хочет уверенно тестировать веб-приложения любого масштаба. Поехали!
+Finally, you will learn to use Allure to transform dry reports into engaging visual dashboards with charts and screenshots.
 
-## Глава 3
+If your goal is to professionally test web applications, this stack will provide you with a scalable, reliable, and industry-proven foundation.
 
-### 3.1. Про тестирование Web UI
+Let's get started!
 
-Тестирование веб-интерфейсов — это процесс проверки того, насколько удобно и правильно пользователю взаимодействовать с приложением. Корректно ли отображаются элементы? Работают ли кнопки, формы и навигация? Если зайти с другого браузера, сохраняется ли функциональность и разрешения экранов? Чаще всего в итоге это будет е2е-тестирование или же, другими словами, тестирование веб-сценариев.
+## Chapter 3
 
-Классический подход начинается с ручного тестирования: QA-инженер вручную кликает, вводит данные, проверяет сценарии и фиксирует баги. Но чем сложнее проект, тем больше времени уходит на однотипные проверки, особенно при регрессионном тестировании. И тогда на помощь приходит автоматизация.
+### 3.1. Web UI testing
 
-Автоматизированное тестирование Web UI строится на симуляции действий пользователя через код: открытие страниц, заполнение полей, кликание и проверка, все ли работает как надо.
+Web interface testing verifies how smoothly and accurately users can interact with an application. Are all elements displayed correctly? Do the buttons, forms, and navigation work as intended? Does everything still function correctly if a user accesses the application from a different browser or screen resolution? In most cases, this involves end-to-end testing, also known as web scenario testing.
 
-Однако есть нюансы: скорость загрузки страниц, динамическое изменение DOM, кросс-браузерная совместимость могут повлиять на стабильность таких тестов.
+The classic approach begins with manual testing: a QA engineer clicks through the application, enters data, checks various scenarios, and logs any bugs found. However, as the project grows in complexity, more time is spent on repetitive checks, especially during regression testing. This is where automation comes in.
 
-Чтобы минимизировать риски или упростить работу, QA-инженеры используют специализированные инструменты:
+Automated web UI testing simulates user actions through code, opening pages, filling out fields, clicking buttons, and verifying that everything functions as expected.
 
-- Фреймворки (в этом проекте ты рассмотришь Selenide) — они упрощают взаимодействие с браузером и элементами страницы.
-- Синтаксис Gherkin (в этом проекте ты рассмотришь Cucumber) — он превращает тест-кейсы в понятные сценарии на естественном языке. Данный инструмент еще не так часто используется, как остальные, но его популярность быстро растет. Поэтому умение им пользоваться станет для тебя значительным преимуществом при подаче на любую вакансию!
-- Системы отчетности (в этом проекте ты рассмотришь Allure) — они делают результаты прогонов автотестов наглядными (с выделенными ошибками и детализацией).
+There are, however, some challenges to consider. Factors such as page loading speed, dynamic changes in the DOM, and cross-browser compatibility can impact the stability of these tests.
 
-Таким образом, автоматизация часто возникает не с целью замены ручного тестирования, а для его дополнения: забирает на себя рутину и позволяет сосредоточиться на сложных кейсах.
+To reduce risks and streamline their work, QA engineers rely on specialized tools:
 
-А чтобы такой подход работал эффективно, нужно не только уметь программировать, но и выбирать подходящие инструменты под задачи проекта. Об этом — дальше.
+- Frameworks, such as Selenide (which you will explore in this project), simplify browser and page element interactions.
+- Gherkin syntax (used with Cucumber, which is also covered in this project) allows you to write test cases as clear, natural-language scenarios. While Gherkin is not yet as widespread as some other tools, its popularity is growing quickly, so mastering it can give you a real edge in the job market.
+- Reporting tools (like Allure, which you will try out) transform automated test results into visual reports that highlight errors and provide detailed insights.
+
+Automation isn’t about replacing manual testing but rather supporting it by handling repetitive tasks so engineers can focus on more complex challenges.
+
+For this approach to succeed, it’s essential not only to know how to code, but also to choose the right tools for each project’s needs. More on that-coming up next.
 
 ### 3.2. Selenide
 
-**Selenide** — это фреймворк для автоматизации тестирования веб-интерфейсов, построенный на базе Selenium WebDriver. Его ключевая цель — сделать написание UI-тестов максимально простым, лаконичным и стабильным.
+Selenide is a Selenium WebDriver-based framework for automating web interface testing. Its main purpose is to make writing UI tests simple, clear, and reliable.
 
-Selenide забирает на себя рутинные задачи: управление браузером, таймауты, обработку исключений, а ты можешь сосредоточиться на логике тестов, а не на технических деталях.
+Selenide handles routine tasks such as browser management, timeouts, and exception handling. This allows you to focus on the logic of your tests rather than technical details.
 
-**Основные принципы работы**
+**Basic working principles**
 
-1. **Автоматическое управление браузером**
+1. **Automatic browser management**
 
-Selenide самостоятельно запускает и закрывает браузер (по умолчанию — Chrome). Для инициализации достаточно указать конфигурацию в коде:
-
-```java
-Configuration.browser = "firefox"; // выбор браузера
-Configuration.headless = true;     // режим без графического интерфейса
-```
-
-2. **Поиск элементов**
-
-Элементы страницы находятся через CSS- или XPath-селекторы с помощью метода $:
-
-3. **Автоматические ожидания**
+Selenide automatically launches and closes the browser (using Chrome by default). To get started, you just need to specify your configuration in the code.
 
 ```java
-$(By.id("login-button")).click();                      // поиск по ID
-$("input[name='email']").setValue("test@mail.com");    // CSS-селектор
+Configuration.browser = "firefox"; // choosing browser
+Configuration.headless = true; // no-UI browser mode
 ```
 
-Selenide ждет появления элемента, его видимости или кликабельности (до 4 секунд по умолчанию), что избавляет от ручных `Thread.sleep()` и `WebDriverWait`.
+1. **Searching elements**
 
-4. **Проверки (Assertions)**
+The $ method is used to find page elements with CSS or XPath selectors.
 
-Встроенные методы для валидации:
+1. **Automatic Waits**
 
 ```java
-$(".title").shouldHave(text("Welcome")); // проверка текста
-$("#submit-btn").shouldBe(disabled);     // проверка состояния элемента
+$(By.id("login-button")).click(); // search by ID
+$("input\[name='email'\]").setValue("<test@mail.com>"); // CSS selector
 ```
 
-**Преимущества Selenide:**
+Selenide automatically waits for elements to appear, become visible, or become clickable (up to 4 seconds by default), so you don’t have to manually use `Thread.sleep()` or `WebDriverWait` in your tests.
 
-- Лаконичный синтаксис: написание тестов требует в 2–3 раза меньше кода, чем на чистом Selenium. 
-- Стабильность: встроенные ожидания и обработка исключений снижают количество «ложных падений».
-- Интеграция: совместим с JUnit, TestNG, Cucumber, Allure и другими инструментами. 
-- Документация: подробные руководства и примеры на официальном сайте.
+1. **Assertions**
 
-### 3.3. Паттерн Page Object 
+Built-in methods for validation:
 
-**Page Object Pattern** — это подход, при котором каждая страница веб-приложения описывается отдельным классом. 
+```java
+$(".title").shouldHave(text("Welcome")); // text verification
+$("#submit-btn").shouldBe(disabled); // element state verification
+```
 
-Внутри такого класса хранятся локаторы элементов (например, поля ввода, кнопки) и методы для взаимодействия с ними (клики, ввод данных). Это снижает дублирование кода, упрощает поддержку тестов и делает их читаемыми: если изменится интерфейс, правки вносятся только в соответствующий класс, а не во все тесты.
+**Advantages of Selenide:**
 
-**Плюсы для автоматизации:**
+- Concise syntax: Writing tests requires two to three times less code than using plain Selenium.
+- Stability: Built-in waits and exception handling minimize false test failures.
+- Integration: It works seamlessly with JUnit, TestNG, Cucumber, Allure, and other tools.
+- Documentation: The official website offers detailed guides and practical examples to help you get started.
 
-- Тесты становятся лаконичными: вместо серии Selenide-команд вызываются методы вроде `loginPage.enterCredentials()`.
-- Логика работы со страницей инкапсулирована, что упрощает совместную работу команды.
-- Интеграция с Cucumber и Allure делает сценарии прозрачными, а отчеты — детализированными.
+### 3.3. Page Object Pattern
 
-Page Object — это фундамент для стабильных и масштабируемых автотестов.
+The Page Object Pattern is a design approach in which each page of a web application is represented by its own class.
+
+Within each class, you define locators for elements, such as input fields and buttons, along with methods for interacting with them, such as clicking or entering data. This reduces code duplication, makes tests easier to maintain, and improves readability. If the interface changes, you only need to update the relevant page class rather than modifying every test.
+
+**Advantages for Automation:**
+
+- Concise tests: Instead of writing a series of Selenide commands, you can call simple methods, such as `loginPage.enterCredentials()`.
+- Encapsulated logic: The logic for interacting with each page is neatly packaged, which makes it easier for teams to collaborate.
+- Seamless integration: Working with Cucumber and Allure means your scenarios are easy to understand, and your reports are detailed.
+
+In short, the Page Object Pattern is the foundation for stable and scalable automated tests.
 
 ### 3.4. Cucumber
 
-**Cucumber** — это инструмент для BDD (Behavior-Driven Development), который позволяет описывать тесты в формате, понятном всем участникам команды (QA, разработчикам, менеджерам).
+Cucumber is a BDD (Behavior-Driven Development) tool that enables teams to write tests in a format that’s clear to everyone in a team (QA engineers, developers, and managers).
 
-Тесты пишутся на естественном языке в формате feature-файлов с использованием ключевых слов:
+Tests are described in natural language within feature files using intuitive keywords.
 
 ```java
-# language: ru
-Функция: Авторизация пользователя
-Сценарий: Успешный вход
-Дано Пользователь на странице логина
-Когда Он вводит логин "admin" и пароль "qwerty123"
-Тогда Открывается личный кабинет
+# language: en
+Feature: User authorization
+Scenario: Successful login
+Given The user is on the login page
+When They enter login "admin" and password "qwerty123"
+Then The personal account opens
 ```
 
-При этом в коде это все отражается следующим образом:
+Here’s how this looks in code:
 
 ```java
-@Когда("Пользователь на странице логина")
+@When("The user is on the login page")
 
 public void openLoginPage() {
-   open("/login");
+    open("/login");
 }
 
-@Тогда("Он вводит логин {string} и пароль {string}")
+@Then("They enter login {string} and password {string}")
 
 public void enterCredentials(String login, String password) {
-   $("#username").setValue(login);
-   $("#password").setValue(password).pressEnter();
+    $("#username").setValue(login);
+    $("#password").setValue(password).pressEnter();
 }
 ```
 
-**Зачем это нужно?**
+**Why is this valuable?**
 
-- Единый язык: тесты становятся документацией, которую понимает вся команда.
-- Переиспользование шагов: один шаг (например, «логин пользователя») можно применять во множестве сценариев.
+- Shared Understanding: Tests are written in a language that everyone on the team can understand, effectively turning them into living documentation.
+- Reusable steps: Common actions, like "user login," can be defined once and used in multiple scenarios.
 
 ### 3.5. Allure
 
-**Allure** — это фреймворк для создания интерактивных и детализированных отчетов о прогоне автотестов.
+Allure is a framework for generating interactive, detailed reports from automated test runs.
 
-Он превращает сырые данные (логи, скриншоты, метрики) в наглядные дашборды, которые помогают быстро находить причины падений и анализировать стабильность тестов.
+It converts raw data, such as logs, screenshots, and metrics, into visual dashboards that make it easy to quickly pinpoint failures and assess the stability of your tests.
 
-**Как это работает?**
+**How does it work?**
 
-Allure подключается к проекту через зависимости (Maven/Gradle) и аннотации. Например, с Selenide он автоматически фиксирует скриншоты при падении тестов, а с Cucumber — отображает сценарии в формате Gherkin.
+Allure integrates with your project through dependencies, such as Maven or Gradle, and special annotations. For example, when used with Selenide, Allure automatically captures screenshots whenever a test fails. With Cucumber, Allure displays test scenarios in the original Gherkin format for clarity.
 
-Можно дополнять контекст каждого отчета следующими вещами:
+You can enrich each report with additional context, such as:
 
-- скриншотами при ошибках (Selenide делает это автоматически),
-- логами запросов и ответов,
-- метками (тегами, severity, epic) для группировки тестов.
+1. Screenshots of errors (automatically captured by Selenide).
+2. Request and response logs.
+3. Labels, such as tags, severity, or epic, to help organize and filter tests.
 
-Пример аннотации в коде:
+Below is an example of how you might use an annotation in your code:
 
 ```java
-@Step("Ввести логин {login}")
-
+@Step("Enter login {login}")
 public void enterLogin(String login) {
-   $("#username").setValue(login);
+    $("#username").setValue(login);
 }
 ```
 
-После прогона тестов отчет создается командой *allure serve allure-results*.
+After running your tests, you can generate a report with the command: `allure serve allure-results`.
 
-**Что отражается в отчете:**
+What does the report show?
 
-- графики: общая статистика по passed/failed/skipped тестам;
-- дерево сценариев: группировка по фичам, эпикам, тегам;
-- шаги теста: детализация каждого шага (благодаря @Step);
-- прикрепленные данные: скриншоты, логи, видео (если настроено).
+- Charts: overview of passed, failed, and skipped tests.
+- Scenario tree: tests grouped by features, epics, and tags.
+- Test steps: a detailed breakdown of each step, made possible by the @Step annotation.
+- Attachments: screenshots, logs, and even videos (if configured).
 
-**Преимущества Allure:**
+**Advantages of Allure**
 
-- Понятность: даже новичок разберется, где и почему упал тест.
-- Гибкость: поддерживает все популярные фреймворки (Selenide, Cucumber, JUnit).
-- Простота: отчет генерируется одной командой в терминале.
+- Clarity: Even newcomers can easily see where and why a test failed.
+- Flexibility: It works seamlessly with popular frameworks like Selenide, Cucumber, and JUnit.
+- Simplicity: Generate comprehensive reports with just one terminal command.
 
-**Итог**
+**Conclusion**
 
-Связка Selenide + Cucumber + Allure покрывает весь цикл автоматизации:
+Together, Selenide, Cucumber, and Allure cover the full automation cycle:
 
-1. Selenide — стабильные и лаконичные тесты;
-1. Cucumber — сценарии на языке бизнеса;
-1. Allure — наглядная аналитика результатов.
+1. Selenide delivers stable, concise tests.
+2. Cucumber allows you to write scenarios in clear, business-friendly language.
+3. Allure provides clear analytics.
 
-Теперь давай приступать к практике и писать автотесты, которые будут не только работать, но и «говорить» на понятном всем языке! 🚀
+Now, let's put this into practice and write automated tests that work reliably and communicate their results in a way that everyone can understand! 🚀
 
-## Глава 4
-### 4.1. Начало работы с фреймворком
+## Chapter 4
 
-Общие рекомендации к выполнению заданий проекта:
+### 4.1. Getting Started with the Framework
 
-- Код необходимо писать на языке Java версии 21.
-- Все, что не связано с тестами (хелперы, функциональные методы, структурные классы и т. д.), должно находиться в папке `src/main`.
-- При разработке приложения требуется использовать такие архитектурные принципы, как **SOLID**, **DRY** и **KISS**. Старайся выделять объекты таким образом, чтобы как можно меньше требовалось их переписывать или затрагивать каким-либо иным образом и тем самым не увеличивалась вероятность внести ошибку в уже используемую часть кода.
-- Все тесты должны иметь говорящее описание над ними, содержащееся в соответствующей аннотации.
-- Все ассершены должны иметь читабельное пояснение ошибки.
-- В качестве тест-раннера можно применять на свое усмотрение JUnit или TestNG.
+General recommendations for completing project tasks:
 
-По итогу выполнения всех заданий у тебя будет пример фреймворка для тестирования Web UI, использующего самые современные инструменты и отличающийся от «боевого» только количеством тестов.
+- Use Java 21 for all code.
+- Place non-test components (helpers, functional methods, etc.) in the `src/main` older.
+- Use the SOLID, DRY, and KISS architectural principles. Design objects to minimize future modifications and error risks.
+- All tests must have descriptive names and include clear documentation via appropriate annotations.
+- Every assertion should include a clear, readable error message.
+- You’re free to use either JUnit or TestNG as your Test Runner — whichever you prefer.
 
-### Задание 1. Работа с Selenide
+By the end of this project, you will have developed a web UI test framework that leverages cutting-edge tools and differs from a production-grade version only in test coverage.
 
-В рамках этого задания ты поймешь, как работать с самым популярным инструментом для взаимодействия с UI-интерфейсом веб-продуктов. Научишься запускать браузер и взаимодействовать с элементами, вводить текст — в общем, полноценно эмулировать поведение пользователя в браузере!
+### Task 1. Working with Selenide
 
-В заданиях этого проекта тебе нужно будет тестировать сайт <https://www.saucedemo.com/> (сайт тебе уже знаком по проектам QA2_Test artifacts и QA5_Defects из программы «Ручное тестирование»).
+In this task, you will gain hands-on experience with one of the most widely used tools for automating interactions with web interfaces. You will learn how to launch browsers, interact with page elements, enter text, and fully simulate user actions — everything a real user would do in a browser.
 
-Представь, что компания, в которой ты проходишь стажировку, разработала демосайт — интернет-магазин по продаже товаров: <https://www.saucedemo.com/>.
+For this project, you’ll be testing <https://www.saucedemo.com/>, which you may recognize from the QA5_Defects project in the first part of the QA program (manual testing).
 
-Компании нужно убедиться, что все функции сайта работают корректно и предоставляют пользователю удачный опыт покупок.
+Imagine that you are interning at a company that has developed a demo e-commerce site: <https://www.saucedemo.com/>. The company needs to ensure that every feature works as intended and provides a seamless shopping experience.
 
-Ты получаешь задачу — разработать набор автотестов для проверки основных сценариев работы с сайтом.
+Your assignment is to create a suite of automated tests that cover the site’s key workflows.
 
-1. Ознакомься с функциональностью этого сайта — пройди путь пользователя на сайте от выбора товара до оформления заказа.
-1. Импортируй в проект все необходимые для работы Selenide-зависимости.
-1. Реализуй авторизацию с валидными данными (логин: standard\_user, пароль: secret\_sauce). Запускай веб-драйвер со стандартными параметрами, в качестве браузера используй Chrome.
-1. Добавь проверку успешного перехода на страницу товаров.
-1. Дополни тест дальнейшими действиями: выбери любой товар из списка, кликни на кнопку добавления, проверь, что счетчик корзины увеличился. Далее реализуй оформление заказа.
-1. Добавь негативные сценарии:
-    - авторизация с неверными данными;
-    - попытка оформить заказ без заполнения обязательных полей.
-1. Теперь внедри паттерн Page Object: Создай классы, которые будут имплементировать поведение страниц без использования Cucumber: `LoginPageNoCucumber`, `ProductsPageNoCucumber`, `CartPageNoCucumber`, `CheckoutPageNoCucumber`. Перенеси в них локаторы и методы взаимодействия с элементами.
+1. Start by exploring the site’s functionality. Go through the entire user journey, from selecting a product to completing checkout.
+2. Import all required Selenide dependencies into your project.
+3. Set up authorization with valid credentials (login: standard_user and password: secret_sauce), then launch the WebDriver with the default settings in Chrome.
+4. Add a check to confirm that you have successfully navigated to the products page.
+5. Expand your test to include the following steps: select a product, click "Add to Cart," and verify that the cart counter increases. Then, proceed to implement the checkout process.
+6. Don’t forget to cover negative scenarios:
+   - Attempt to log in with invalid credentials.
+   - Try to complete checkout without filling in the required fields.
+7. Now, refactor your code using the Page Object pattern. Create separate classes for each page: `LoginPageNoCucumber`, `ProductsPageNoCucumber`, `CartPageNoCucumber`, and `CheckoutPageNoCucumber`. Move all element locators and interaction methods into these classes. (For now, implement this without Cucumber.)
 
-_Рекомендации по выполнению задания_: 
+**Recommendations for completing the task:**
 
-- Используй Gradle в проекте для сборки и импорта зависимостей. 
-- Все тесты и базовый класс пиши в отдельном пакете. 
-- Для всех проверок используй Selenide-should методы, старайся избегать обычных ассершенов.
-- Используй для взаимодействия с элементами только Selenide-методы: `$`, `shouldBe()`, `setValue()`, `click()`.
-- Классы Page Object должны находиться в пакете main, а само тело теста — в пакете test.
+- Use Gradle for building and managing dependencies.
+- Organize your tests and base classes into separate packages.
+- Use Selenide’s should methods for assertions and avoid using standard assert statements.
+- Interact with page elements exclusively through Selenide’s API: `$`, `shouldBe()`, `setValue()`, `click()`, etc.
+- Place your Page Object classes in the src/main directory and your test classes in the src/test directory.
 
-### Задание 2. Специфика работы UI-тестов
+### Task 2. UI Test Configuration Specifics
 
-UI-автотесты всегда запускаются с указанием каких-либо параметров: разрешение окна браузера, сам браузер, ожидания, сконфигурированные нужным образом, и т. д.
+UI tests require specific parameters such as browser window resolution, browser type, and custom wait settings. In this task, you will practice configuring these parameters correctly.
 
-В этом задании ты потренируешься задавать эти параметры самым корректным образом.
+1. Start by exploring what you can do with gradle.properties.
+2. Use this file to set the following parameters: browser resolution, browser type, and explicit wait times. Specify that the browser should launch in non-headless mode.
+3. Update your tests to read and use these parameters. Try running your tests in a browser other than Chrome.
 
-1. Ознакомься с возможностями gradle.properties.
-1. Задай через файл gradle.properties следующие параметры: разрешение браузера, сам браузер, укажи явно, что режим запуска браузера — не хедлесс, а также передавай ожидания в виде этих же параметров.
-1. Добавь поддержку этих параметров в тесты. Попробуй запустить тесты в другом браузере, отличном от Chrome.
+**Recommendations for completing the task:**
 
-_Рекомендации по выполнению задания_: 
-
-- Используй Gradle в проекте для сборки и импорта зависимостей.
-- Не забудь добавить в файл gradle.properties парсинг своих параметров, как в примере:
+- Use Gradle for build and dependency management.
+- Remember to add code to parse your custom parameters from the gradle.properties file, as shown in the example.
 
 ```java
 test {
@@ -295,39 +296,42 @@ test {
    jvmArgs += "-DtestUrl=${testUrl}"
 }
 ```
-- Используй для браузера стандартное разрешение 1600х900.
-- Все изменения должны быть совместимы с ранее реализованными тестами.
 
-### Задание 3. Переход на Cucumber
+- Set the browser resolution to the standard 1600x900.
+- Make sure all your changes remain compatible with previously implemented tests.
 
-Теперь же тебе предстоит перевести свои тесты на Cucumber — в итоге твои тесты станут понятны даже нетехническим пользователям, и тебе не нужна будет интеграция ни с каким TMS!
+### Task 3. Transition to Cucumber
 
-1. Импортируй в тот же проект все зависимости, отвечающие за работу Cucumber. 
-2. Опиши набор тестов из Задания 1 в новом пакете (создай те же классы Page Object, но теперь без постфикса NoCucumber), при этом используя аннотации Cucumber для каждого метода. 
-3. Опиши фича-файл, в котором укажи шаги своего теста, и попробуй запустить тесты:
+It's now time for you to migrate your tests to Cucumber. As a result, your tests will be understandable to non-technical users, and you won't need to integrate with any test management system (TMS).
 
-   а. через Cucumber Runner; \
-   б. при помощи Cucumber-плагина для IDE (для установки может потребоваться ВПН, т. к. продукты JetBrains недоступны в РФ).
+Migrating your tests to Cucumber will make your test scenarios understandable to non-technical team members and eliminate the need for integration with any external TMS.
 
-4. В качестве before-метода опиши класс `CucumberHooks`, который будет инициализировать внутри себя `webDriver`.
+1. Import all Cucumber dependencies into your project.
+2. Create a new package for your test suite from Assignment 1 and reimplement your Page Object classes (without the "NoCucumber" suffix). Use Cucumber annotations for each method to define your test steps.
+3. Describe a feature file in which you will specify your test steps, then try running your tests in two ways:
 
-_Рекомендации по выполнению задания_: 
+    a. Cucumber Runner;
+    b. the Cucumber plugin for your IDE. (_Note: installing JetBrains plugins may require a VPN, as these products are unavailable in Russia. If you are from one of the campuses located in Russia, you will need a VPN._)
 
-- Используй Gradle в проекте для сборки и импорта зависимостей.
-- Обязательно ознакомься со всеми возможностями синтаксиса Cucumber — он позволяет довольно-таки гибко передавать данные в шаги и даже параметризовать твои тесты. 
-- Следи за используемыми Gherkin-кейвордами и их соответствием наполнению метода, который они аннотируют. 
-- Классы Page Object должны находиться в пакете main, а фича-файлы должны находиться в папке ресурсов пакета test.
+4. Create a CucumberHooks class with a before method to initialize the WebDriver before each scenario.
 
-### Задание 4. Интеграция с Allure
+**Recommendations for completing the task:**
 
-В конце давай обернем результаты нашей работы в самый красивый и универсальный визуализатор отчетов — Allure!
+- Use Gradle for build and dependency management.
+- Explore all the features of Cucumber syntax. It offers flexible ways to pass data into your steps and lets you parameterize your tests.
+- Pay close attention to the Gherkin keywords you use and ensure they accurately reflect the function of each annotated method.
+- Keep your Page Object classes in the main package and your feature files in the resources folder within the test package.
 
-1. Импортируй в тот же проект все зависимости, отвечающие за работу Allure. 
-1. Попробуй сгенерировать отчет по прогону твоих автотестов.
+### Task 4. Integration with Allure
 
-_Рекомендации по выполнению задания_: 
+Finally, let's present your results in Allure, the most visually appealing and widely used reporting tool!
 
-- Используй Gradle в проекте для сборки и импорта зависимостей. 
-- Нет необходимости писать аннотации Step — просто интегрируй Allure с Cucumber через библиотеку Allure-Cucumber.
+1. Import all the necessary Allure dependencies into the same project.
+2. Generate a report after running your automated tests.
 
-💡 [Нажми сюда](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624), **чтобы оставить отзыв на этот проект**. Это анонимно и поможет нашей команде «Школы 21» сделать обучение по этому проекту лучше. Рекомендуем заполнить опрос сразу после выполнения проекта.
+**Recommendations for completing the task:**
+
+- Use Gradle for build and dependency management.
+- There’s no need to add @Step annotations; simply integrate Allure with Cucumber using the Allure-Cucumber library.
+
+💡 [Press here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave feedback on this project.** It's anonymous and will help our «School 21» team improve the learning experience. We recommend completing the survey immediately after finishing the project.
