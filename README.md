@@ -1,6 +1,6 @@
 # UI Web testing (AQA)
 
-In this project you will explore the most commonly used Java libraries for UI testing. You will get hands-on practice with Selenide, the leading tool for automated UI web testing. Additionally, you will learn how to work with BDD tools and generate test run reports using Allure.
+In this project you will explore the most commonly used Java libraries for UI testing. You will get hands on practice with Selenide, the leading tool for automated UI web testing. Additionally, you will learn how to work with BDD tools and generate test run reports using Allure.
 
 💡 [Press here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave feedback on this project.** It's anonymous and will help our «School 21» team improve the learning experience. We recommend completing the survey immediately after finishing the project.
 
@@ -29,12 +29,12 @@ In this project you will explore the most commonly used Java libraries for UI te
 
 How to learn at «School 21»:
 
-1. «School 21» might feel different from your previous educational experiences. It emphasizes high autonomy: you’re given a task, and you must complete it. Throughout the course, you are expected to delve deeper into the subject and solve problems. Use all available means to find information-the resources of the internet are limitless. Be mindful of your sources (for example, if you use AI tools): verify, think, analyze, and compare.
+1. «School 21» might feel different from your previous educational experiences. It emphasizes high autonomy: you’re given a task, and you must complete it. Throughout the course, you are expected to delve deeper into the subject and solve problems. Use all available means to find information — the resources of the internet are limitless. Be mindful of your sources (for example, if you use AI tools): verify, think, analyze, and compare.
 2. You will need to present your solution to other students and receive feedback from them. Peer-to-peer (P2P) learning is a process where students exchange knowledge and experience, simultaneously acting as both mentors and learners. This way you can learn not only from materials but also from each other.
-3. Don’t hesitate to ask for help: around you are peers who are also navigating this path for the first time. Likewise, don’t be afraid to respond to requests for help-your experience is valuable and useful, so share it openly with others. Join RocketChat to stay updated with the latest community announcements.
+3. Don’t hesitate to ask for help: around you are peers who are also navigating this path for the first time. Likewise, don’t be afraid to respond to requests for help — your experience is valuable and useful, so share it openly with others. Join RocketChat to stay updated with the latest community announcements.
 4. Your learning will be meaningless if you simply copy others’ solutions. If you receive help, always make sure you fully understand the _why_, _how_, and _purpose_ behind it. Don’t be afraid to make mistakes.
-5. If you’re stuck on something and feel like you’ve tried everything but still don’t know what to do-just take a break! Believe it or not, this advice has helped many professionals in their work. Step away, clear your mind, and the right solution might just come to you next time!
-6. The learning process is just as important as the result. It’s not just about solving the task-it’s about understanding _how_ to solve it.
+5. If you’re stuck on something and feel like you’ve tried everything but still don’t know what to do — just take a break! Believe it or not, this advice has helped many professionals in their work. Step away, clear your mind, and the right solution might just come to you next time!
+6. The learning process is just as important as the result. It’s not just about solving the task — it’s about understanding _how_ to solve it.
 
 How to work with the project:
 
