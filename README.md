@@ -27,21 +27,21 @@ In this project you will explore the most commonly used Java libraries for UI te
 
 ## 1.1. General instructions
 
-How to learn at «School 21»:
+How to learn at “School 21”:
 
-1. «School 21» might feel different from your previous educational experiences. It emphasizes high autonomy: you’re given a task, and you must complete it. Throughout the course, you are expected to delve deeper into the subject and solve problems. Use all available means to find information — the resources of the internet are limitless. Be mindful of your sources (for example, if you use AI tools): verify, think, analyze, and compare.
-2. You will need to present your solution to other students and receive feedback from them. Peer-to-peer (P2P) learning is a process where students exchange knowledge and experience, simultaneously acting as both mentors and learners. This way you can learn not only from materials but also from each other.
-3. Don’t hesitate to ask for help: around you are peers who are also navigating this path for the first time. Likewise, don’t be afraid to respond to requests for help — your experience is valuable and useful, so share it openly with others. Join RocketChat to stay updated with the latest community announcements.
-4. Your learning will be meaningless if you simply copy others’ solutions. If you receive help, always make sure you fully understand the _why_, _how_, and _purpose_ behind it. Don’t be afraid to make mistakes.
-5. If you’re stuck on something and feel like you’ve tried everything but still don’t know what to do — just take a break! Believe it or not, this advice has helped many professionals in their work. Step away, clear your mind, and the right solution might just come to you next time!
-6. The learning process is just as important as the result. It’s not just about solving the task — it’s about understanding _how_ to solve it.
+- Here, you’ll find a unique learning experience with a lot of freedom. You’re given a task and left to find your own way to solve it, using whatever resources work best for you — whether that’s the Internet or AI tools like GigaChat. Just be mindful of information quality: verify, think critically, analyze, and compare.
+- Peer-to-peer (P2P) learning is the exchange of knowledge and experience with peers, where everyone acts as both mentor and student. This approach allows you to gain a deeper understanding of the material by learning from one another.
+- Feel free to ask for help: around you are peers who are also navigating this path for the first time. Share your own experience and ideas with others.  Join Rocket.Chat to stay updated with the latest community announcements. 
+- Your learning is meaningless if you just copy someone else’s solutions. When receiving help from others, always make sure you fully understand the “why”, “how”, and “purpose” behind the solution. Don’t be afraid to make mistakes. 
+- Does the task seem impossible? Take a break, get some fresh air and clear your mind — this has helped many people. Maybe after that, the solution will come to you naturally.
+- The learning process is just as important as the result. It’s not just about completing the task — it’s about understanding HOW to solve it. 
 
 How to work with the project:
 
-1. Before starting, clone the project from GitLab into a repository of the same name.
-2. All code files must be created in the src/ folder of the cloned repository.
-3. After cloning, create a develop branch and push changes to it in GitLab. Push to GitLab in the develop branch as well.
-4. Your project folder should not contain any extra files - only those that are listed in project instructions
+- Before starting, clone the project from GitLab into a repository with the same name.
+- All files should be created inside the _src/_ folder of the cloned repository.
+- After cloning the project, create a _develop_ branch and do all your development there. Then, push the _develop_ branch to GitLab.
+- Your directory should not contain any files other than those specified in the assignments.
 
 ## Chapter 2
 
@@ -249,6 +249,25 @@ General recommendations for completing project tasks:
 
 By the end of this project, you will have developed a web UI test framework that leverages cutting-edge tools and differs from a production-grade version only in test coverage.
 
+**A key skill for an AQA specialist: working with AI tools**
+
+Another goal of the project is to help you effectively use modern AI tools to enhance your work.
+
+**A critically important rule:**
+
+1. First, complete the tasks manually—this is a mandatory requirement. Experienced specialists delegate tasks to AI only after they already know the solution themselves; AI is brought in to help optimize or generate similar work. Mark the results obtained manually, for example, as manual-solution.
+
+2. After completing the task independently, implement it using AI—mark these results as ai-assisted-solution.
+3. Compare the results—analyze what the AI did better and where it made mistakes.
+
+**Security, Ethics, Critical Thinking:**
+1. Never upload code containing real data, passwords, or commercial information to public AI models. In this training project, there is no such data, but the habit must be formed.
+2. Check all generated code snippets for vulnerabilities and compliance with company standards.
+
+3. In real-world work, AI makes mistakes constantly—it may generate code that looks good but doesn’t actually work. Verify all output results and correct them as needed.
+
+
+
 ### Task 1. Working with Selenide
 
 In this task, you will gain hands-on experience with one of the most widely used tools for automating interactions with web interfaces. You will learn how to launch browsers, interact with page elements, enter text, and fully simulate user actions — everything a real user would do in a browser.
@@ -276,6 +295,18 @@ Your assignment is to create a suite of automated tests that cover the site’s 
 - Use Selenide’s should methods for assertions and avoid using standard assert statements.
 - Interact with page elements exclusively through Selenide’s API: `$`, `shouldBe()`, `setValue()`, `click()`, etc.
 - Place your Page Object classes in the src/main directory and your test classes in the src/test directory.
+
+
+**Comparison of manual and AI approaches to creating a page object**
+
+1. After you have manually created all the Page Object classes, try generating one of the classes using AI.
+2. Formulate a prompt based on the example (you may improve it): *"Generate a Java class for the login page (LoginPage) using the Page Object pattern and Selenide. The page has input fields for username (id="user-name") and password (id="password"), as well as a Login button (class="submit-button"). Add a method for successful login and a method for checking the error message."*
+3. Compare your manually written class with the one suggested by AI.
+4. Prepare answers for the P2P review:
+   - Which locators did AI identify correctly, and what mistakes did it make?
+   - How did AI name the methods? Do they follow Clean Code principles?
+   - What did you take from the generated code for your final version?
+5. Save all results with the manual-solution and ai-assisted-solution labels.
 
 ### Task 2. UI Test Configuration Specifics
 
@@ -322,6 +353,22 @@ Migrating your tests to Cucumber will make your test scenarios understandable to
 - Pay close attention to the Gherkin keywords you use and ensure they accurately reflect the function of each annotated method.
 - Keep your Page Object classes in the main package and your feature files in the resources folder within the test package.
 
+
+**Generating Gherkin scenarios with AI**
+
+After manual implementation, try generating scenario drafts using AI.
+
+1. Formulate a prompt based on the example (the prompt can be improved): *"Write a Gherkin scenario in Russian for testing successful login on saucedemo.com. Use the keywords: Given, When, And, Then."*
+2. Review the result. Then create a second, more detailed prompt, taking into account the order in which the user performs actions and specifying the actual existing elements on the page. Save a screenshot of the prompt.
+3. Compare the AI-generated scenarios with the ones you wrote manually.
+4. Prepare answers for the P2P review:
+   - How well did AI understand the context and structure of Gherkin?
+   - Did you have to rewrite the steps to align with your methods in the Step Definitions?
+   - What from the AI's suggestions would you keep in the final version of the feature files?
+
+5. Save all results with the manual-solution and ai-assisted-solution labels.
+
+
 ### Task 4. Integration with Allure
 
 Finally, let's present your results in Allure, the most visually appealing and widely used reporting tool!
@@ -333,5 +380,15 @@ Finally, let's present your results in Allure, the most visually appealing and w
 
 - Use Gradle for build and dependency management.
 - There’s no need to add @Step annotations; simply integrate Allure with Cucumber using the Allure-Cucumber library.
+
+**Analyzing a test report with AI**
+
+1. After running the tests and generating an Allure report, open any failed test (you can intentionally introduce a bug into the test to see a failure).
+2. Take a screenshot of the error page and copy the stack trace from the report.
+3. Send this information to AI with a prompt based on the example (the prompt can be improved): *"Analyze this stack trace and screenshot. Explain why the UI test failed and suggest how to fix it."* Save a screenshot of the prompt and the output.
+4. Evaluate the quality of the AI's analysis. Did its explanation match the actual cause?
+5. Prepare answers for the P2P review: did the AI help diagnose the error, and can this approach be used in real-world work?
+
+
 
 💡 [Press here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave feedback on this project.** It's anonymous and will help our «School 21» team improve the learning experience. We recommend completing the survey immediately after finishing the project.
