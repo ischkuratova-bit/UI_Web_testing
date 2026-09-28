@@ -1,0 +1,94 @@
+plugins {
+    id 'java'
+    id "io.qameta.allure-adapter" version "3.1.0"
+    id "io.qameta.allure-report" version "3.1.0"
+}
+
+repositories {
+    mavenCentral()
+}
+
+group = 'ru.school21.aqa3'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+ext {
+    selenideVersion = '7.5.0'
+    junitVersion = '5.10.3'
+    lombokVersion = '1.18.34'
+    cucumberVersion = '7.15.0'
+    allureVersion = '2.29.0'
+}
+
+compileJava {
+    options.release = 21
+}
+
+compileTestJava {
+    options.release = 21
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+dependencies {
+    // Lombok
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    // Selenide
+    implementation "com.codeborne:selenide:${selenideVersion}"
+
+    // Cucumber
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    testImplementation "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}"
+
+    // Allure Cucumber 7 Integration (автоматически маппит шаги Gherkin в шаги Allure)
+    testImplementation "io.qameta.allure:allure-cucumber7-jvm:${allureVersion}"
+
+
+    // JUnit 5
+    testImplementation platform("org.junit:junit-bom:${junitVersion}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.junit.platform:junit-platform-suite'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+
+    // 1. Запрещаем Gradle плодить параллельные процессы
+    maxParallelForks = 1
+
+    // 2. Жестко отключаем параллельность внутри самого JUnit 5
+    systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
+    systemProperty 'junit.jupiter.execution.parallel.mode.default', 'same_thread'
+    systemProperty 'junit.jupiter.execution.parallel.mode.classes.default', 'same_thread'
+
+    // Передача параметров из gradle.properties в тесты
+    jvmArgs += "-Dbrowser=${browser.toString()}"
+    jvmArgs += "-Dresolution=${browserSize.toString()}"
+    jvmArgs += "-Dtimeout=${timeout.toString()}"
+    jvmArgs += "-Dheadless=${headless.toString()}"
+    jvmArgs += "-DtestUrl=${testUrl.toString()}"
+
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}
+allure {
+    version = '2.29.0'
+    autoconfigure = true
+}
